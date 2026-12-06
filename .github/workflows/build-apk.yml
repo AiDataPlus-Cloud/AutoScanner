@@ -32,6 +32,14 @@ jobs:
           test -f source/MewScan/app/build.gradle -o -f source/MewScan/app/build.gradle.kts
           test -f source/MewScan/settings.gradle -o -f source/MewScan/settings.gradle.kts
 
+      - name: Inspect scanner source before changes
+        shell: bash
+        run: |
+          echo "===== MANIFEST ====="
+          cat source/MewScan/app/src/main/AndroidManifest.xml
+          echo "===== MAIN ACTIVITY ====="
+          sed -n '1,360p' source/MewScan/app/src/main/java/com/mewscan/offline/MainActivity.java
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
