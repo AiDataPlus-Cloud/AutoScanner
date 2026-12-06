@@ -40,15 +40,15 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Accept Android SDK licenses and install SDK
         shell: bash
         run: |
-          set -e
-          # sdkmanager may close the pipe after reading all licenses; don't let
-          # the resulting SIGPIPE from 'yes' abort the build.
+          set -euo pipefail
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
           sdkmanager --list_installed
 
       - name: Set up Gradle
