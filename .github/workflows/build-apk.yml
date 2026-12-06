@@ -40,6 +40,16 @@ jobs:
           echo "===== MAIN ACTIVITY ====="
           sed -n '1,360p' source/MewScan/app/src/main/java/com/mewscan/offline/MainActivity.java
 
+      - name: Inspect Gradle configuration
+        shell: bash
+        run: |
+          echo "===== ROOT GRADLE ====="
+          cat source/MewScan/build.gradle
+          echo "===== APP GRADLE ====="
+          cat source/MewScan/app/build.gradle
+          echo "===== SETTINGS ====="
+          cat source/MewScan/settings.gradle
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
